@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+.env
+
+# Vite cache
+node_modules/.vite/
+
+# Local environment
+.vscode/
+.idea/

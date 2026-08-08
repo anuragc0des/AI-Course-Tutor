@@ -1,0 +1,53 @@
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem;
+}
+
+.hero-card {
+  width: min(100%, 720px);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 32px;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
+  padding: 2.5rem;
+}
+
+.hero-card h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+.hero-card p {
+  margin: 0 0 1.75rem;
+  color: #475569;
+}
+
+.next-steps {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.next-steps h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.next-steps ul {
+  margin: 0;
+  padding-left: 1.35rem;
+  color: #334155;
+}
+
+.next-steps li {
+  margin-bottom: 0.65rem;
+}
+
+.next-steps code {
+  background: #f1f5f9;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.35rem;
+}
