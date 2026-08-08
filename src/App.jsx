@@ -1,24 +1,21 @@
 import React from 'react'
 import './styles/App.css'
+import ConversationSwitcher from './features/ConversationSwitcher.jsx'
 
 function App() {
   return (
     <div className="app-shell">
-      <main className="hero-card">
-        <h1>AI Course Tutor</h1>
-        <p>
-          A frontend-only scaffold for a chat-based course tutor. The mock data is loaded
-          locally, and markdown/math rendering is installed for later content.
-        </p>
-        <section className="next-steps">
-          <h2>Ready for Day 2</h2>
-          <ul>
-            <li>Streamed mock responses from <code>src/data/mock-stream.mjs</code></li>
-            <li>Markdown with tables and LaTeX support</li>
-            <li>Citation-driven lecture slides ready to appear in a drawer</li>
-          </ul>
-        </section>
-      </main>
+      <header className="app-header">
+        <div>
+          <p className="eyebrow">AI course tutor</p>
+          <h1>Chat with the tutor</h1>
+          <p className="app-copy">
+            Browse the completed conversation or inspect an empty student session.
+            The tutor messages render markdown, code blocks, tables, and LaTeX.
+          </p>
+        </div>
+      </header>
+      <ConversationSwitcher />
     </div>
   )
 }

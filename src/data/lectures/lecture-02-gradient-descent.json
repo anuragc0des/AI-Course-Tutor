@@ -62,7 +62,9 @@
         "To update an early weight we need to know how it affects a loss computed several layers later.",
         "The chain rule gives us exactly that, and applying it systematically is what we call backpropagation."
       ],
-      "formulas": ["\\frac{\\partial L}{\\partial w} = \\frac{\\partial L}{\\partial a} \\cdot \\frac{\\partial a}{\\partial z} \\cdot \\frac{\\partial z}{\\partial w}"],
+      "formulas": [
+        "\\frac{\\partial L}{\\partial w} = \\frac{\\partial L}{\\partial a} \\cdot \\frac{\\partial a}{\\partial z} \\cdot \\frac{\\partial z}{\\partial w}"
+      ],
       "notes": "Backpropagation is not a new idea. It is the chain rule with bookkeeping."
     },
     {
@@ -123,7 +125,10 @@
         "The cost: units that receive consistently negative input have zero gradient forever — the 'dying ReLU' problem.",
         "Variants such as leaky ReLU exist precisely to address that."
       ],
-      "formulas": ["\\text{ReLU}(z) = \\max(0, z)", "\\text{ReLU}'(z) = \\begin{cases} 1 & z > 0 \\\\ 0 & z \\leq 0 \\end{cases}"],
+      "formulas": [
+        "\\text{ReLU}(z) = \\max(0, z)",
+        "\\text{ReLU}'(z) = \\begin{cases} 1 & z > 0 \\\\ 0 & z \\leq 0 \\end{cases}"
+      ],
       "notes": "This is the answer to slide 9. Make the link explicit rather than assuming they see it."
     },
     {
@@ -134,7 +139,10 @@
         "Momentum accumulates a running average of past gradients, damping the oscillation and accelerating the consistent direction.",
         "Typical value for beta is 0.9, meaning the update remembers roughly the last ten steps."
       ],
-      "formulas": ["v \\leftarrow \\beta v + (1 - \\beta) \\nabla_w L", "w \\leftarrow w - \\eta v"],
+      "formulas": [
+        "v \\leftarrow \\beta v + (1 - \\beta) \\nabla_w L",
+        "w \\leftarrow w - \\eta v"
+      ],
       "notes": "The rolling-ball analogy is fine but don't over-extend it."
     },
     {

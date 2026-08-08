@@ -61,7 +61,9 @@
         "The cost: it is not differentiable at zero, which complicates the optimisation we will see in Week 2.",
         "In practice: use squared error unless you have a reason not to, and know what that reason is."
       ],
-      "formulas": ["L(w, b) = \\frac{1}{n} \\sum_{i=1}^{n} |y_i - (w^T x_i + b)|"],
+      "formulas": [
+        "L(w, b) = \\frac{1}{n} \\sum_{i=1}^{n} |y_i - (w^T x_i + b)|"
+      ],
       "notes": "Robust regression is a whole field. We only touch it."
     },
     {
@@ -82,7 +84,10 @@
         "Symmetric around zero: sigma(0) = 0.5.",
         "Saturates at both ends — a fact that will cause us real trouble in Week 2."
       ],
-      "formulas": ["\\sigma(z) = \\frac{1}{1 + e^{-z}}", "p(y=1 \\mid x) = \\sigma(w^T x + b)"],
+      "formulas": [
+        "\\sigma(z) = \\frac{1}{1 + e^{-z}}",
+        "p(y=1 \\mid x) = \\sigma(w^T x + b)"
+      ],
       "notes": "Flag the saturation now. It is the seed of the vanishing gradient discussion later."
     },
     {

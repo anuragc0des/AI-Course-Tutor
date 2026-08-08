@@ -21,7 +21,10 @@
       "created_at": "2026-09-22T19:04:14Z",
       "content": "Backpropagation multiplies one activation derivative per layer. For the sigmoid that derivative is at most **0.25**, so through ten layers the gradient can shrink by a factor of about a million.\n\nThe consequence is that the earliest layers receive almost no signal and effectively stop learning, while the later layers train normally. It is not that they learn slowly — they largely do not learn at all.",
       "citations": [
-        { "lecture": "Week 2 — Gradient Descent and Backpropagation", "slide": 9 }
+        {
+          "lecture": "Week 2 — Gradient Descent and Backpropagation",
+          "slide": 9
+        }
       ]
     },
     {
@@ -36,7 +39,10 @@
       "created_at": "2026-09-22T19:06:05Z",
       "content": "Because its derivative is exactly 1 wherever the unit is active:\n\n$$\\text{ReLU}'(z) = \\begin{cases} 1 & z > 0 \\\\ 0 & z \\leq 0 \\end{cases}$$\n\nMultiplying by 1 does not shrink anything, so the gradient passes back through an active ReLU unchanged.\n\nIt does introduce a different problem. A unit that consistently receives negative input outputs zero and has zero gradient, so it can never recover — the *dying ReLU* problem. Leaky ReLU exists to give those units a small non-zero gradient.",
       "citations": [
-        { "lecture": "Week 2 — Gradient Descent and Backpropagation", "slide": 11 }
+        {
+          "lecture": "Week 2 — Gradient Descent and Backpropagation",
+          "slide": 11
+        }
       ]
     },
     {
@@ -51,7 +57,10 @@
       "created_at": "2026-09-22T19:09:45Z",
       "content": "For the two-layer network from lecture:\n\n```python\ndef backward(x, y, w1, b1, w2, b2, cache):\n    z1, a1, z2, y_hat = cache\n    n = len(x)\n\n    # Output layer\n    delta2 = (y_hat - y) / n\n    grad_w2 = delta2.T @ a1\n    grad_b2 = delta2.sum(axis=0)\n\n    # Hidden layer — note the elementwise product with the activation derivative.\n    # This is the term that shrinks the gradient as depth increases.\n    delta1 = (delta2 @ w2) * sigmoid_prime(z1)\n    grad_w1 = delta1.T @ x\n    grad_b1 = delta1.sum(axis=0)\n\n    return grad_w1, grad_b1, grad_w2, grad_b2\n```\n\nThe line to look at is `delta1`. Every layer you add inserts another `* sigmoid_prime(...)` into that chain, and each one is at most 0.25.",
       "citations": [
-        { "lecture": "Week 2 — Gradient Descent and Backpropagation", "slide": 8 }
+        {
+          "lecture": "Week 2 — Gradient Descent and Backpropagation",
+          "slide": 8
+        }
       ]
     },
     {

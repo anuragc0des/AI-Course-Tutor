@@ -48,7 +48,9 @@
         "Variance is error from the model being too sensitive to the particular training sample.",
         "The third term is a property of the data, and no model can reduce it."
       ],
-      "formulas": ["\\mathbb{E}[(y - \\hat{f}(x))^2] = \\text{Bias}[\\hat{f}(x)]^2 + \\text{Var}[\\hat{f}(x)] + \\sigma^2"],
+      "formulas": [
+        "\\mathbb{E}[(y - \\hat{f}(x))^2] = \\text{Bias}[\\hat{f}(x)]^2 + \\text{Var}[\\hat{f}(x)] + \\sigma^2"
+      ],
       "notes": "The irreducible term is the one students forget. Ask what it means for a model that reports zero error."
     },
     {

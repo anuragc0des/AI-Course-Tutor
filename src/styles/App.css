@@ -5,49 +5,227 @@
   padding: 2rem;
 }
 
-.hero-card {
-  width: min(100%, 720px);
-  background: #ffffff;
+.app-header {
+  width: min(100%, 930px);
+  margin-bottom: 1.75rem;
+  padding: 1.75rem 2rem;
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 32px;
-  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.08);
-  padding: 2.5rem;
+  border-radius: 28px;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.08);
 }
 
-.hero-card h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 3vw, 3rem);
-  letter-spacing: -0.05em;
+.eyebrow {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2563eb;
 }
 
-.hero-card p {
-  margin: 0 0 1.75rem;
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+}
+
+.app-copy {
+  max-width: 66ch;
+  margin: 1rem 0 0;
   color: #475569;
 }
 
-.next-steps {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(148, 163, 184, 0.2);
+.conversation-shell {
+  width: min(100%, 930px);
 }
 
-.next-steps h2 {
+.switcher-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.switcher-button {
+  border: 1px solid rgba(71, 85, 105, 0.2);
+  background: white;
+  color: #1f2937;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.switcher-button:hover,
+.switcher-button.active {
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+.chat-view {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 28px;
+  padding: 1.5rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.message-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.message-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.message-row.student {
+  justify-items: start;
+}
+
+.message-row.tutor {
+  justify-items: end;
+}
+
+.message-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  color: #64748b;
+}
+
+.message-card {
+  width: min(100%, 100%);
+  max-width: 760px;
+  padding: 1.3rem 1.4rem;
+  background: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 24px;
+}
+
+.message-row.tutor .message-card {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.16);
+}
+
+.message-row.student .message-card {
+  background: #eef2ff;
+}
+
+.message-role {
+  font-weight: 700;
+}
+
+.message-time {
+  opacity: 0.8;
+}
+
+.markdown-body {
+  color: #0f172a;
+}
+
+.markdown-body p {
+  margin: 0 0 1rem;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.markdown-body code.inline-code {
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.35rem;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.markdown-body pre {
+  margin: 0 0 1rem;
+  border-radius: 18px;
+  overflow: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+}
+
+.markdown-body th {
+  background: rgba(100, 116, 139, 0.08);
+}
+
+.markdown-table-wrap {
+  overflow-x: auto;
+}
+
+.message-citations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.citation-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #1e3a8a;
+  font-size: 0.9rem;
+}
+
+.chat-empty-state {
+  padding: 3rem 0;
+}
+
+.empty-card {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
+}
+
+.empty-label {
   margin: 0 0 0.75rem;
-  font-size: 1.15rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2563eb;
 }
 
-.next-steps ul {
-  margin: 0;
-  padding-left: 1.35rem;
+.empty-card h2 {
+  margin: 0 0 1rem;
+}
+
+.empty-card p {
+  margin: 0 0 1rem;
+  color: #475569;
+}
+
+.empty-hint {
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: #f8fafc;
   color: #334155;
 }
 
-.next-steps li {
-  margin-bottom: 0.65rem;
-}
-
-.next-steps code {
-  background: #f1f5f9;
-  padding: 0.15rem 0.35rem;
-  border-radius: 0.35rem;
+.empty-hint span {
+  font-weight: 700;
 }
