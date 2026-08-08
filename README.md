@@ -26,7 +26,7 @@ to type in. Underneath it is doing a completely different job.
 ## Think past the chat log
 
 A chat box flattens everything into one column, in the order it was said. That is fine for
-asking a question. It is a poor way to *learn* something, and it is where every AI chat product
+asking a question. It is a poor way to _learn_ something, and it is where every AI chat product
 currently stops.
 
 A student revising for an exam has different needs. They asked about gradient descent three
@@ -37,9 +37,9 @@ None of that is a message in a list.
 
 **So: what should a tutor screen be, that a chat log isn't?**
 
-One example, to show the *kind* of thinking we mean — not a spec to follow: a knowledge graph of
+One example, to show the _kind_ of thinking we mean — not a spec to follow: a knowledge graph of
 the conversation, where the concepts a student has asked about become nodes, linked to the
-lectures they came from, so revision becomes something you can *see* rather than something you
+lectures they came from, so revision becomes something you can _see_ rather than something you
 scroll back through.
 
 That is one idea. It might not be the best one. We are far more interested in yours.
@@ -202,8 +202,7 @@ who wasn't in your head when you made it. Whether you know where your project is
 broken, show us and tell us why — a candidate who says "this falls over on long inputs and here
 is what I'd change" is telling us far more than one whose demo only ever walks the happy path.
 
-Don't script it word for word. We would rather hear you think.
----
+## Don't script it word for word. We would rather hear you think.
 
 ## The review call
 
