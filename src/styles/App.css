@@ -53,7 +53,9 @@
   border-radius: 999px;
   padding: 0.75rem 1rem;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .switcher-button:hover,
@@ -81,11 +83,11 @@
 }
 
 .message-row.student {
-  justify-items: start;
+  justify-items: end;
 }
 
 .message-row.tutor {
-  justify-items: end;
+  justify-items: start;
 }
 
 .message-meta {
