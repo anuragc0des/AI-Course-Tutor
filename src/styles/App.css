@@ -190,6 +190,119 @@
   font-size: 0.9rem;
 }
 
+.chat-input-row {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chat-input {
+  width: 100%;
+  min-height: 4.5rem;
+  resize: vertical;
+  padding: 1rem 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 18px;
+  background: white;
+  color: #0f172a;
+  outline: none;
+}
+
+.chat-input:focus {
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.send-button,
+.cancel-button,
+.retry-button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.send-button {
+  background: #2563eb;
+  color: white;
+}
+
+.send-button:disabled,
+.retry-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel-button,
+.retry-button {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.streaming-preview pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+.streaming-wait {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: #475569;
+  font-style: italic;
+}
+
+.streaming-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #2563eb;
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.message-status-row {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.message-status-text {
+  color: #475569;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .chat-empty-state {
   padding: 3rem 0;
 }

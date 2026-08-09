@@ -97,6 +97,23 @@ There are eight answers to play with, and they are not all well behaved. One is 
 full of maths. One is long. One takes over four seconds to start. One is the tutor admitting it
 doesn't know. One dies halfway through.
 
+### Triggering demo scenarios
+
+To make the response behavior reproducible during the demo, the student input is mapped to
+specific scenario IDs when it contains certain keywords:
+
+- `code` → `code`
+- `table` → `table`
+- `math` → `math`
+- `slow` → `slow`
+- `error` or `fail` → `error-midstream`
+- `don't know`, `dont know`, or `unsure` → `refusal`
+
+If none of those words appear, the app alternates between `plain` and `long`.
+
+This means you can trigger the slow start, mid-stream failure, and refusal responses
+consistently without editing source code.
+
 That last group is there because real products face it. How much you engage with it is your
 call — but a screen that only works when everything goes right isn't finished.
 
