@@ -18,7 +18,10 @@ import { getScenario, streamResponse } from "../data/mock-stream.mjs";
 // - "don't know", "dont know", or "unsure" => refusal
 // - otherwise alternate between plain and long
 const DEMO_SCENARIO_MAPPING = [
-  { keywords: ["code"], id: "code" },
+  {
+    keywords: ["code", "gradient descent", "implement", "implementation"],
+    id: "code",
+  },
   { keywords: ["table"], id: "table" },
   { keywords: ["math"], id: "math" },
   { keywords: ["slow"], id: "slow" },
@@ -59,6 +62,7 @@ function ChatView({ conversation }) {
   );
   const [draft, setDraft] = useState("");
   const [streaming, setStreaming] = useState(false);
+  const [selectedScenarioId, setSelectedScenarioId] = useState(null);
   const controllerRef = useRef(null);
   const alternateLongRef = useRef(false);
 
@@ -109,6 +113,7 @@ function ChatView({ conversation }) {
   const startStream = async (userMessage, prompt) => {
     const scenarioId = chooseScenarioId(prompt, alternateLongRef.current);
     alternateLongRef.current = !alternateLongRef.current;
+    setSelectedScenarioId(scenarioId);
     const scenario = getScenario(scenarioId);
 
     const userId = `msg-${Date.now()}-user`;
@@ -361,6 +366,11 @@ function ChatView({ conversation }) {
           ) : null}
         </div>
       </div>
+      {selectedScenarioId ? (
+        <div className="scenario-debug">
+          Selected scenario: {selectedScenarioId}
+        </div>
+      ) : null}
     </section>
   );
 }
