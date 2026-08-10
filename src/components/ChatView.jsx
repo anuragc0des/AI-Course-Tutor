@@ -4,6 +4,9 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { getScenario, streamResponse } from "../data/mock-stream.mjs";
+import linearModelsLecture from "../data/lectures/lecture-01-linear-models.json";
+import gradientDescentLecture from "../data/lectures/lecture-02-gradient-descent.json";
+import regularizationLecture from "../data/lectures/lecture-03-regularization.json";
 
 // Demo scenario selection maps the student's typed question to a canned
 // scenario ID. This is only for the local mock stream and makes the
@@ -53,6 +56,60 @@ function formatTime(timestamp) {
   });
 }
 
+const LECTURES = [
+  linearModelsLecture,
+  gradientDescentLecture,
+  regularizationLecture,
+];
+
+const LECTURE_CANONICAL = new Map(
+  LECTURES.map((lecture) => [
+    `Week ${lecture.week} — ${lecture.title}`,
+    lecture,
+  ]),
+);
+
+function getLectureForCitation(lectureText) {
+  if (!lectureText || typeof lectureText !== "string") {
+    return undefined;
+  }
+
+  const normalized = lectureText.trim();
+  if (LECTURE_CANONICAL.has(normalized)) {
+    return LECTURE_CANONICAL.get(normalized);
+  }
+
+  const parts = normalized.split("—").map((part) => part.trim());
+  if (parts.length === 2) {
+    const weekMatch = parts[0].match(/^Week\s+(\d+)$/i);
+    if (weekMatch) {
+      const week = Number(weekMatch[1]);
+      const title = parts[1];
+      return LECTURES.find(
+        (lecture) => lecture.week === week && lecture.title === title,
+      );
+    }
+  }
+
+  return LECTURES.find(
+    (lecture) => `Week ${lecture.week} — ${lecture.title}` === normalized,
+  );
+}
+
+function getSlideFromCitation(citation) {
+  const lecture = getLectureForCitation(citation?.lecture);
+  if (!lecture || citation?.slide == null) {
+    return undefined;
+  }
+
+  const slideNumber = Number(citation.slide);
+  if (!Number.isFinite(slideNumber)) {
+    return undefined;
+  }
+
+  return lecture.slides.find((slide) => slide.slide_number === slideNumber);
+}
+
 function ChatView({ conversation }) {
   const [messages, setMessages] = useState(() =>
     (conversation?.messages || []).map((message) => ({
@@ -63,6 +120,7 @@ function ChatView({ conversation }) {
   const [draft, setDraft] = useState("");
   const [streaming, setStreaming] = useState(false);
   const [selectedScenarioId, setSelectedScenarioId] = useState(null);
+  const [activeCitation, setActiveCitation] = useState(null);
   const controllerRef = useRef(null);
   const alternateLongRef = useRef(false);
 
@@ -96,6 +154,37 @@ function ChatView({ conversation }) {
         .find((message) => message.role === "assistant"),
     [messages],
   );
+
+  const handleOpenCitation = (citation) => {
+    const lecture = getLectureForCitation(citation?.lecture);
+    const slide = getSlideFromCitation(citation);
+    setActiveCitation({ citation, lecture, slide });
+  };
+
+  const handleCloseCitation = () => {
+    setActiveCitation(null);
+  };
+
+  const renderSlideFormulas = (formulas) => {
+    if (!formulas || formulas.length === 0) {
+      return null;
+    }
+
+    return (
+      <div className="slide-section">
+        <h3>Formulas</h3>
+        <ReactMarkdown
+          remarkPlugins={[remarkMath]}
+          rehypePlugins={[rehypeKatex]}
+          components={{
+            p({ node, ...props }) {
+              return <p {...props} className="slide-formula" />;
+            },
+          }}
+        >{formulas.map((formula) => `$$${formula}$$`).join("\n\n")}</ReactMarkdown>
+      </div>
+    );
+  };
 
   const handleCancel = () => {
     if (!streaming) return;
@@ -313,12 +402,15 @@ function ChatView({ conversation }) {
                   aria-label="Message citations"
                 >
                   {message.citations.map((citation, index) => (
-                    <span
+                    <button
                       key={`${citation.lecture}-${citation.slide}-${index}`}
-                      className="citation-chip"
+                      type="button"
+                      className="citation-chip citation-chip-button"
+                      onClick={() => handleOpenCitation(citation)}
+                      aria-label={`Open lecture slide citation ${citation.lecture}, slide ${citation.slide}`}
                     >
                       {citation.lecture}, slide {citation.slide}
-                    </span>
+                    </button>
                   ))}
                 </div>
               ) : null}
@@ -369,6 +461,76 @@ function ChatView({ conversation }) {
       {selectedScenarioId ? (
         <div className="scenario-debug">
           Selected scenario: {selectedScenarioId}
+        </div>
+      ) : null}
+
+      {activeCitation ? (
+        <div
+          className="slide-drawer-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Lecture slide citation"
+          onClick={handleCloseCitation}
+        >
+          <div
+            className="slide-drawer"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="slide-drawer-header">
+              <div>
+                <p className="slide-drawer-context">
+                  {activeCitation.lecture || "Lecture citation"}
+                </p>
+                <p className="slide-drawer-subtitle">
+                  Slide {activeCitation.citation?.slide}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="slide-drawer-close"
+                onClick={handleCloseCitation}
+                aria-label="Close slide citation drawer"
+              >
+                ×
+              </button>
+            </div>
+
+            {activeCitation.slide ? (
+              <>
+                <h2 className="slide-title">{activeCitation.slide.title}</h2>
+                <p className="slide-meta">
+                  Week {activeCitation.lecture.week} — {activeCitation.lecture.title}
+                </p>
+                {activeCitation.slide.bullets && activeCitation.slide.bullets.length > 0 ? (
+                  <div className="slide-section">
+                    <h3>Key points</h3>
+                    <ul>
+                      {activeCitation.slide.bullets.map((bullet, bulletIndex) => (
+                        <li key={bulletIndex}>{bullet}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {activeCitation.slide.figure?.description ? (
+                  <div className="slide-section">
+                    <h3>Figure</h3>
+                    <p>{activeCitation.slide.figure.description}</p>
+                  </div>
+                ) : null}
+                {renderSlideFormulas(activeCitation.slide.formulas)}
+                {activeCitation.slide.notes ? (
+                  <div className="slide-notes">
+                    <h3>Instructor notes</h3>
+                    <p>{activeCitation.slide.notes}</p>
+                  </div>
+                ) : null}
+              </>
+            ) : (
+              <div className="slide-missing">
+                <p>Unable to load the referenced slide. The citation is invalid or the lecture data is missing.</p>
+              </div>
+            )}
+          </div>
         </div>
       ) : null}
     </section>
